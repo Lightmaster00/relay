@@ -281,7 +281,7 @@ struct WorkspaceView: View {
                 }
             }
         }
-        .background(Color.primary.opacity(0.12))
+        .background(SwiftUI.Color.primary.opacity(0.12))
     }
 }
 
@@ -308,17 +308,17 @@ struct PaneView: View {
             }
             .padding(.horizontal, 10)
             .frame(height: 30)
-            .background(model.focused == pane.id ? Color.accentColor.opacity(0.14) : Color(nsColor: .windowBackgroundColor))
+            .background(model.focused == pane.id ? SwiftUI.Color.accentColor.opacity(0.14) : SwiftUI.Color(nsColor: .windowBackgroundColor))
             .onTapGesture { model.focused = pane.id }
             TerminalHost(terminal: pane.terminal)
         }
-        .background(Color(nsColor: .textBackgroundColor))
+        .background(SwiftUI.Color(nsColor: .textBackgroundColor))
         .overlay(alignment: .top) {
-            if state == .needsYou { Rectangle().fill(Color.orange).frame(height: 2) }
+            if state == .needsYou { Rectangle().fill(SwiftUI.Color.orange).frame(height: 2) }
         }
     }
 
-    private func color(_ state: AgentState) -> Color {
+    private func color(_ state: AgentState) -> SwiftUI.Color {
         switch state {
         case .needsYou: return .orange
         case .working: return .blue
