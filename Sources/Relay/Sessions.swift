@@ -49,7 +49,6 @@ struct PermissionRequest: Identifiable {
     let summary: String
     /// Rules Claude Code suggests for "always allow" (sent back as they came).
     let suggestions: [Any]
-    let receivedAt = Date()
 
     /// Short text of what the tool will do.
     static func summary(tool: String, input: [String: Any]) -> String {
