@@ -62,6 +62,15 @@ final class HookTests: XCTestCase {
         XCTAssertNil(HTTPRequest.parse(Data(raw.utf8.dropLast(3))))
     }
 
+    func testMalformedContentLengthNeverCrashes() {
+        for length in ["-5", "abc", "-9223372036854775808"] {
+            let raw = "POST /relay/hook HTTP/1.1\r\nContent-Length: \(length)\r\n\r\n{}"
+            let request = HTTPRequest.parse(Data(raw.utf8))
+            XCTAssertNotNil(request)
+            XCTAssertNotEqual(request?.method, "POST")
+        }
+    }
+
     func testInstallKeepsOtherHooksAndIsIdempotent() {
         let mine: [String: Any] = ["type": "command", "command": "echo hi"]
         let settings: [String: Any] = ["model": "opus", "hooks": ["Stop": [["hooks": [mine]]]]]

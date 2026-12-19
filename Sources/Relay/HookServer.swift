@@ -23,7 +23,11 @@ struct HTTPRequest: Equatable {
             let value = line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces)
             headers[key] = value
         }
-        let length = Int(headers["content-length"] ?? "0") ?? 0
+        // A negative or unreadable length used to slice the body backwards and
+        // crash the app: such a request is answered as malformed (never POST).
+        guard let length = Int(headers["content-length"] ?? "0"), length >= 0 else {
+            return HTTPRequest(method: "MALFORMED", path: "", headers: headers, body: Data())
+        }
         let bodyStart = headerEnd.upperBound
         guard data.distance(from: bodyStart, to: data.endIndex) >= length else { return nil }
         let body = data[bodyStart..<data.index(bodyStart, offsetBy: length)]
