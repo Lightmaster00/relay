@@ -60,6 +60,12 @@ final class Prefs: ObservableObject {
     @Published var hotkeysEnabled: Bool { didSet { d.set(hotkeysEnabled, forKey: "hotkeysEnabled") } }
     @Published var autoCheckUpdates: Bool { didSet { d.set(autoCheckUpdates, forKey: "autoCheckUpdates") } }
     @Published var onboarded: Bool { didSet { d.set(onboarded, forKey: "onboarded") } }
+    /// Phone notifications through ntfy when an agent waits for you.
+    @Published var ntfyEnabled: Bool { didSet { d.set(ntfyEnabled, forKey: "ntfyEnabled") } }
+    @Published var ntfyServer: String { didSet { d.set(ntfyServer, forKey: "ntfyServer") } }
+    @Published var ntfyTopic: String { didSet { d.set(ntfyTopic, forKey: "ntfyTopic") } }
+    /// Seconds an agent must have been waiting before the phone is told (0: at once).
+    @Published var ntfyDelay: Double { didSet { d.set(ntfyDelay, forKey: "ntfyDelay") } }
     @Published var panes: [SavedPane] {
         didSet { if let data = try? JSONEncoder().encode(panes) { d.set(data, forKey: "panes") } }
     }
@@ -84,6 +90,16 @@ final class Prefs: ObservableObject {
         hotkeysEnabled = bool("hotkeysEnabled", true)
         autoCheckUpdates = bool("autoCheckUpdates", true)
         onboarded = bool("onboarded", false)
+        ntfyEnabled = bool("ntfyEnabled", false)
+        ntfyServer = d.string(forKey: "ntfyServer") ?? "https://ntfy.sh"
+        if let topic = d.string(forKey: "ntfyTopic"), !topic.isEmpty {
+            ntfyTopic = topic
+        } else {
+            let topic = Ntfy.randomTopic()
+            ntfyTopic = topic
+            d.set(topic, forKey: "ntfyTopic")
+        }
+        ntfyDelay = d.object(forKey: "ntfyDelay") as? Double ?? 60
         if let data = d.data(forKey: "panes"), let saved = try? JSONDecoder().decode([SavedPane].self, from: data) {
             panes = saved
         } else {

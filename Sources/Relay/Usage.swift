@@ -174,6 +174,8 @@ final class UsageScanner: @unchecked Sendable {
 @MainActor
 final class UsageModel: ObservableObject {
     @Published private(set) var snapshot = UsageSnapshot()
+    /// Tokens of each of the last 30 days.
+    @Published private(set) var daily: [DailyUsage] = []
     private let scanner = UsageScanner()
     private var entries: [UsageEntry] = []
     private var timer: Timer?
@@ -195,6 +197,8 @@ final class UsageModel: ObservableObject {
     }
 
     func recompute() {
-        snapshot = UsageMath.snapshot(entries: entries, now: Date(), customLimit: Prefs.shared.tokenLimit)
+        let now = Date()
+        snapshot = UsageMath.snapshot(entries: entries, now: now, customLimit: Prefs.shared.tokenLimit)
+        daily = UsageHistory.daily(entries, now: now)
     }
 }

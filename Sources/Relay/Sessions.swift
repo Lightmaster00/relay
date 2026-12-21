@@ -156,6 +156,7 @@ final class SessionStore: ObservableObject {
             if session.state == .finished && prefs.notifyFinished {
                 Notifier.post(title: S.notifFinished(session.project), body: session.lastMessage ?? session.title, id: "done-\(id)")
             }
+            if session.state == .needsYou && prefs.ntfyEnabled { tellPhone(about: session) }
         }
 
         guard event == "PermissionRequest" else {
@@ -182,6 +183,19 @@ final class SessionStore: ObservableObject {
         let timeout = prefs.cardTimeout
         DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { [weak self] in
             self?.answer(request.id, .terminal)
+        }
+    }
+
+    /// Tells the phone (ntfy) if the agent is still waiting after the chosen delay, so an answer
+    /// given at the desk in time sends nothing.
+    private func tellPhone(about session: AgentSession) {
+        let id = session.id, since = session.updatedAt, project = session.project
+        DispatchQueue.main.asyncAfter(deadline: .now() + max(0, prefs.ntfyDelay)) { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, let now = self.sessions.first(where: { $0.id == id }),
+                      now.state == .needsYou, now.updatedAt == since else { return }
+                Ntfy.send(title: S.ntfyTitle(project), message: S.ntfyMessage)
+            }
         }
     }
 

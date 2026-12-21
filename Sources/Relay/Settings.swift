@@ -60,6 +60,26 @@ private struct GeneralTab: View {
                 Toggle(S.notifyNeedsYouToggle, isOn: $prefs.notifyNeedsYou)
                 Toggle(S.notifyFinishedToggle, isOn: $prefs.notifyFinished)
             }
+            Section(S.phoneHeader) {
+                Toggle(S.ntfyToggle, isOn: $prefs.ntfyEnabled)
+                if prefs.ntfyEnabled {
+                    TextField(S.ntfyServer, text: $prefs.ntfyServer)
+                    HStack {
+                        TextField(S.ntfyTopic, text: $prefs.ntfyTopic)
+                        Button(S.ntfyNewTopic) { prefs.ntfyTopic = Ntfy.randomTopic() }
+                    }
+                    if !Ntfy.isValidTopic(prefs.ntfyTopic) || Ntfy.request(server: prefs.ntfyServer, topic: prefs.ntfyTopic, title: "", message: "") == nil {
+                        Text(S.ntfyInvalid).font(.caption).foregroundStyle(.red)
+                    }
+                    Picker(S.ntfyDelayLabel, selection: $prefs.ntfyDelay) {
+                        Text(S.ntfyAtOnce).tag(0.0)
+                        Text(S.ntfyAfterMinutes(1)).tag(60.0)
+                        Text(S.ntfyAfterMinutes(5)).tag(300.0)
+                    }
+                    Button(S.ntfyTest) { Ntfy.send(title: "Relay", message: S.ntfyTestMessage) }
+                    Text(S.ntfyHelp).font(.caption).foregroundStyle(.secondary)
+                }
+            }
             Section(S.breaksHeader) {
                 Toggle(S.breaksToggle, isOn: $prefs.breaksEnabled)
                 if prefs.breaksEnabled {
@@ -155,6 +175,11 @@ private struct UsageTab: View {
                 LabeledContent(S.todayLabel) { Text(TokenFormat.short(snap.todayTokens)) }
                 LabeledContent(S.weekLabel) { Text(TokenFormat.short(snap.weekTokens)) }
                 Button(S.refresh) { usage.refresh() }
+            }
+            Section(S.historyHeader) {
+                HistoryChart(days: usage.daily)
+                Button(S.exportCSV) { UsageHistory.exportCSV(usage.daily) }
+                    .disabled(usage.daily.allSatisfy { $0.tokens == 0 })
             }
         }
         .formStyle(.grouped)
