@@ -117,6 +117,26 @@ enum S {
     static var tabAbout: String { tr("About", "À propos", "Acerca de", "Über", "情報") }
     static var launchAtLogin: String { tr("Open at login", "Ouvrir à l'ouverture de session", "Abrir al iniciar sesión", "Beim Anmelden öffnen", "ログイン時に開く") }
     static var showPercent: String { tr("Show the remaining % in the menu bar", "Afficher le % restant dans la barre de menus", "Mostrar el % restante en la barra de menús", "Verbleibende % in der Menüleiste zeigen", "残り % をメニューバーに表示") }
+    static var historyHeader: String { tr("Last 30 days", "30 derniers jours", "Últimos 30 días", "Letzte 30 Tage", "過去 30 日間") }
+    static var exportCSV: String { tr("Export as CSV…", "Exporter en CSV…", "Exportar como CSV…", "Als CSV exportieren …", "CSV で書き出す…") }
+    static var dayLabel: String { tr("Day", "Jour", "Día", "Tag", "日") }
+    static var averageLabel: String { tr("Average", "Moyenne", "Media", "Durchschnitt", "平均") }
+    static func averageDay(_ v: String) -> String { tr("\(v) a day on average", "\(v) par jour en moyenne", "\(v) al día de media", "\(v) pro Tag im Schnitt", "1 日平均 \(v)") }
+    static func busiestDay(_ day: String, _ v: String) -> String { tr("Busiest: \(day), \(v)", "Record : \(day), \(v)", "Máximo: \(day), \(v)", "Spitze: \(day), \(v)", "最多：\(day)、\(v)") }
+    static var phoneHeader: String { tr("Phone (ntfy)", "Téléphone (ntfy)", "Teléfono (ntfy)", "Telefon (ntfy)", "スマートフォン（ntfy）") }
+    static var ntfyToggle: String { tr("Notify my phone when an agent waits for me", "Prévenir mon téléphone quand un agent m'attend", "Avisar a mi teléfono cuando un agente me espera", "Mein Telefon benachrichtigen, wenn ein Agent wartet", "エージェントが待っているときスマホに通知") }
+    static var ntfyServer: String { tr("Server", "Serveur", "Servidor", "Server", "サーバ") }
+    static var ntfyTopic: String { tr("Topic", "Sujet", "Tema", "Thema", "トピック") }
+    static var ntfyNewTopic: String { tr("New", "Nouveau", "Nuevo", "Neu", "新規") }
+    static var ntfyInvalid: String { tr("Use an https:// server and a topic of letters, digits, - or _.", "Utilisez un serveur en https:// et un sujet fait de lettres, chiffres, - ou _.", "Usa un servidor https:// y un tema de letras, cifras, - o _.", "Nutze einen https://-Server und ein Thema aus Buchstaben, Ziffern, - oder _.", "https:// のサーバと、英数字・-・_ のトピックを使ってください。") }
+    static var ntfyDelayLabel: String { tr("Send", "Envoyer", "Enviar", "Senden", "送信") }
+    static var ntfyAtOnce: String { tr("At once", "Tout de suite", "Enseguida", "Sofort", "すぐに") }
+    static func ntfyAfterMinutes(_ n: Int) -> String { tr("If still waiting after \(n) min", "S'il attend encore après \(n) min", "Si sigue esperando tras \(n) min", "Wenn nach \(n) Min. noch wartend", "\(n) 分後も待っていたら") }
+    static var ntfyTest: String { tr("Send a Test", "Envoyer un test", "Enviar una prueba", "Test senden", "テスト送信") }
+    static var ntfyTestMessage: String { tr("Relay can reach this phone.", "Relay peut joindre ce téléphone.", "Relay puede llegar a este teléfono.", "Relay erreicht dieses Telefon.", "Relay からこの端末に届きました。") }
+    static var ntfyHelp: String { tr("Install the ntfy app on your phone and subscribe to this topic. The topic works like a password: keep it to yourself. Only the project's name is sent.", "Installez l'app ntfy sur votre téléphone et abonnez-vous à ce sujet. Le sujet sert de mot de passe : gardez-le pour vous. Seul le nom du projet est envoyé.", "Instala la app ntfy en tu teléfono y suscríbete a este tema. El tema funciona como una contraseña. Solo se envía el nombre del proyecto.", "Installiere die ntfy-App und abonniere dieses Thema. Das Thema wirkt wie ein Passwort. Nur der Projektname wird gesendet.", "スマホに ntfy アプリを入れてこのトピックを購読してください。トピックはパスワード代わりです。送るのはプロジェクト名だけです。") }
+    static func ntfyTitle(_ project: String) -> String { tr("\(project) is waiting for you", "\(project) vous attend", "\(project) te espera", "\(project) wartet auf dich", "\(project) が待っています") }
+    static var ntfyMessage: String { tr("Claude Code needs your answer.", "Claude Code a besoin de votre réponse.", "Claude Code necesita tu respuesta.", "Claude Code braucht deine Antwort.", "Claude Code が返答を待っています。") }
     static var notificationsHeader: String { tr("Notifications", "Notifications", "Notificaciones", "Mitteilungen", "通知") }
     static var notifyNeedsYouToggle: String { tr("When an agent needs you", "Quand un agent t'attend", "Cuando un agente te necesita", "Wenn ein Agent dich braucht", "エージェントが応答を求めたとき") }
     static var notifyFinishedToggle: String { tr("When an agent is done", "Quand un agent a terminé", "Cuando un agente termina", "Wenn ein Agent fertig ist", "エージェントが完了したとき") }
